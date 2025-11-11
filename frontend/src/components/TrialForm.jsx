@@ -58,7 +58,7 @@ export default function TrialForm() {
     setMessage("");
 
     try {
-      await axios.post("https://cricket-trials.onrender.com/api/register", form);
+      await axios.post("https://cricket-trails.onrender.com/api/register", form);
       setForm(initialForm);
       setShowModal(true);
     } catch (err) {
