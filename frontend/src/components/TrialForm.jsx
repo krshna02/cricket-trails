@@ -28,7 +28,11 @@ export default function TrialForm() {
   // ✅ Load saved Google user
   useEffect(() => {
     const savedUser = localStorage.getItem("googleUser");
-    if (savedUser) setUser(JSON.parse(savedUser));
+    if (savedUser) {
+      const parsed = JSON.parse(savedUser);
+      setUser(parsed);
+      setForm((prev) => ({ ...prev, email: parsed.email })); // auto-fill email
+    }
   }, []);
 
   const onChange = (e) => {
@@ -38,7 +42,6 @@ export default function TrialForm() {
 
   const validate = () => {
     if (!form.name.trim()) return "Name is required";
-    if (!form.email.trim()) return "Email is required";
     if (!form.mobile.trim()) return "Mobile number is required";
     if (!/^[0-9]{10}$/.test(form.mobile))
       return "Enter a valid 10-digit mobile number";
@@ -56,7 +59,6 @@ export default function TrialForm() {
 
     try {
       await axios.post("https://cricket-trials.onrender.com/api/register", form);
-
       setForm(initialForm);
       setShowModal(true);
     } catch (err) {
@@ -76,6 +78,7 @@ export default function TrialForm() {
     };
     setUser(userData);
     localStorage.setItem("googleUser", JSON.stringify(userData));
+    setForm((prev) => ({ ...prev, email: userData.email })); // auto-fill email
   };
 
   const handleLogout = () => {
@@ -120,10 +123,10 @@ export default function TrialForm() {
             </div>
 
             <div className="form-grid">
-              {/* ===== Left: Form ===== */}
               <form onSubmit={onSubmit} className="form">
                 <h2 className="form-heading">Player Details</h2>
 
+                {/* Name */}
                 <label>Full Name *</label>
                 <input
                   name="name"
@@ -132,6 +135,24 @@ export default function TrialForm() {
                   placeholder="Your full name"
                 />
 
+                {/* Email (hidden, auto-filled from Google) */}
+                <input
+                  type="hidden"
+                  name="email"
+                  value={form.email}
+                  readOnly
+                />
+
+                {/* Mobile */}
+                <label>Mobile Number *</label>
+                <input
+                  name="mobile"
+                  value={form.mobile}
+                  onChange={onChange}
+                  placeholder="10-digit number"
+                />
+
+                {/* Age */}
                 <label>Age *</label>
                 <input
                   type="number"
@@ -141,6 +162,7 @@ export default function TrialForm() {
                   placeholder="Player age"
                 />
 
+                {/* Height */}
                 <label>Height (cm)</label>
                 <input
                   type="number"
@@ -150,6 +172,7 @@ export default function TrialForm() {
                   placeholder="e.g. 175"
                 />
 
+                {/* Weight */}
                 <label>Weight (kg)</label>
                 <input
                   type="number"
@@ -159,14 +182,7 @@ export default function TrialForm() {
                   placeholder="e.g. 70"
                 />
 
-                <label>Mobile Number *</label>
-                <input
-                  name="mobile"
-                  value={form.mobile}
-                  onChange={onChange}
-                  placeholder="10-digit number"
-                />
-
+                {/* Role */}
                 <label>Role *</label>
                 <select name="role" value={form.role} onChange={onChange}>
                   <option value="">--Select Role--</option>
@@ -176,6 +192,7 @@ export default function TrialForm() {
                   <option value="Wicket Keeper">Wicket Keeper</option>
                 </select>
 
+                {/* Batting Style */}
                 <label>Batting Style</label>
                 <select
                   name="battingStyle"
@@ -187,6 +204,7 @@ export default function TrialForm() {
                   <option value="Left-Hand">Left-Hand</option>
                 </select>
 
+                {/* Bowling Style */}
                 <label>Bowling Style</label>
                 <select
                   name="bowlingStyle"
@@ -200,6 +218,7 @@ export default function TrialForm() {
                   <option value="Leg Spin">Leg Spin</option>
                 </select>
 
+                {/* Stats */}
                 <label>Matches Played</label>
                 <input
                   type="number"
@@ -233,23 +252,6 @@ export default function TrialForm() {
 
                 {message && <p className="message">{message}</p>}
               </form>
-
-              {/* ===== Right: Live Preview ===== */}
-              <div className="preview-panel bg-green-100">
-                <h3>🏏 Live Player Preview</h3>
-                <div className="preview-content">
-                  <p><b>Name:</b> {form.name || "—"}</p>
-                  <p><b>Age:</b> {form.age || "—"}</p>
-                  <p><b>Height:</b> {form.height ? `${form.height} cm` : "—"}</p>
-                  <p><b>Weight:</b> {form.weight ? `${form.weight} kg` : "—"}</p>
-                  <p><b>Role:</b> {form.role || "—"}</p>
-                  <p><b>Batting Style:</b> {form.battingStyle || "—"}</p>
-                  <p><b>Bowling Style:</b> {form.bowlingStyle || "—"}</p>
-                  <p><b>Matches:</b> {form.matches || 0}</p>
-                  <p><b>Runs:</b> {form.runs || 0}</p>
-                  <p><b>Wickets:</b> {form.wickets || 0}</p>
-                </div>
-              </div>
             </div>
 
             {/* ✅ Modal */}
@@ -265,10 +267,14 @@ export default function TrialForm() {
           </div>
         )}
       </div>
-       {/* 🧾 Footer */}
-    <footer className="main-footer">
-      <p>© 2025 Cricket Trials | Designed & Developed by <span className="highlight">Krishna Sharma</span></p>
-    </footer>
+
+      {/* 🧾 Footer */}
+      <footer className="main-footer">
+        <p>
+          © 2025 Cricket Trials | Designed & Developed by{" "}
+          <span className="highlight">Krishna Sharma</span>
+        </p>
+      </footer>
     </>
   );
 }
