@@ -1,0 +1,273 @@
+/* 🌈 General Layout */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('https://images.unsplash.com/photo-1512719994953-eabf50895df7?ixlib=rb-4.1.0&auto=format&fit=crop&q=60&w=800')
+    no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+/* 🏏 Header Bar */
+.main-header {
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  color: #0d6efd;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+  .main-header h1 {
+    font-size: 1.3rem;
+  }
+}
+
+/* 🌟 Container */
+.trial-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 80px);
+}
+
+/* Google Login Card */
+.google-login-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.google-card {
+  background: #ffffffee;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 380px;
+  text-align: center;
+}
+
+/* Registration Card */
+.registration-card {
+  background: #ffffffee;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  max-width: 1150px;
+  width: 100%;
+  animation: fadeInUp 0.8s ease;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+}
+
+/* User Info Bar */
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.user-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #0d6efd;
+  object-fit: cover;
+}
+
+/* Logout Button */
+.logout-btn {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #b52a38;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-heading {
+  text-align: center;
+  color: #0d6efd;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.form label {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #fff;
+}
+
+.form button {
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1e90ff;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background-color: #187bcd;
+}
+
+/* Live Preview */
+.preview-panel {
+  background: #e8f5e9;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.preview-panel h3 {
+  text-align: center;
+  color: #1b5e20;
+  margin-bottom: 1rem;
+}
+
+.preview-content p {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0.3rem 0;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-panel {
+    margin-top: 1rem;
+  }
+
+  .user-info {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .registration-card {
+    padding: 1.2rem;
+  }
+
+  .form-heading {
+    font-size: 1.2rem;
+  }
+}
+/* 🧾 Footer */
+.main-footer {
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  position: relative;
+  bottom: 0;
+  margin-top: 2rem;
+  backdrop-filter: blur(6px);
+}
+
+.main-footer p {
+  margin: 0;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.main-footer .highlight {
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+/* 📱 Mobile Footer */
+@media (max-width: 600px) {
+  .main-footer p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1762875489458,
+    "name": "KRISHNA SHARMA",
+    "email": "abhinavsharma222003@gmail.com",
+    "mobile": "9568226691",
+    "role": "allrounder",
+    "bowlerType": null,
+    "bowlerHand": null,
+    "battingHand": null,
+    "battingStyle": null,
+    "primarySkill": "batting",
+    "createdAt": "2025-11-11T15:38:09.458Z"
+  },
+  {
+    "id": 1762878395405,
+    "name": "abbisehk",
+    "email": "krishna@gmail.com",
+    "mobile": "9105893352",
+    "role": "bowler",
+    "bowlerType": "spinner",
+    "bowlerHand": "right",
+    "battingHand": null,
+    "battingStyle": null,
+    "primarySkill": null,
+    "createdAt": "2025-11-11T16:26:35.405Z"
+  }
+]
